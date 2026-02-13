@@ -51,7 +51,13 @@ router.get('/google/callback',
             );
 
             // Redirect to frontend with token
-            res.redirect(`http://localhost:3000/auth/google/success?token=${token}&user=${encodeURIComponent(JSON.stringify({
+            // In production (or when running on same port), use relative path
+            // In dev (concurrently), we might need localhost:3000
+            const clientUrl = process.env.CLIENT_URL || '';
+            // If CLIENT_URL is not set, it defaults to empty string, making it a relative path (e.g. /auth/google/success)
+            // which works when backend serves frontend.
+
+            res.redirect(`${clientUrl}/auth/google/success?token=${token}&user=${encodeURIComponent(JSON.stringify({
                 _id: req.user._id,
                 name: req.user.name,
                 email: req.user.email,
@@ -60,7 +66,8 @@ router.get('/google/callback',
             }))}`);
         } catch (error) {
             console.error('OAuth callback error:', error);
-            res.redirect('http://localhost:3000/login?error=auth_failed');
+            const clientUrl = process.env.CLIENT_URL || '';
+            res.redirect(`${clientUrl}/login?error=auth_failed`);
         }
     }
 );

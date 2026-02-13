@@ -12,6 +12,12 @@ import formidable from 'express-formidable';
 import cors from 'cors';
 import session from 'express-session';
 import passport from './config/passport.js';
+import path from "path";
+import { fileURLToPath } from "url";
+
+// ES Module fix for __dirname
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 //config
 // dotenv.config();
@@ -29,6 +35,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(morgan('dev'));
+app.use(express.static(path.join(__dirname, './client/build')));
 
 // Session middleware (required for passport)
 app.use(session({
@@ -48,6 +55,7 @@ app.use(passport.session());
 
 
 //routes
+//routes
 app.use("/api/v1/auth", authRoutes);
 app.use('/api/v1/category', categoryRoute);
 app.use('/api/v1/product', productRoute);
@@ -55,8 +63,8 @@ app.use('/api/v1/review', reviewRoute);
 app.use('/api/v1/wishlist', wishlistRoute);
 
 //rest api
-app.get('/', (req, res) => {
-    res.send("<h1>  Welcome to ecommerce app</h1>");
+app.use('*', function (req, res) {
+    res.sendFile(path.join(__dirname, './client/build/index.html'));
 });
 
 
