@@ -1,0 +1,225 @@
+/* ===================================
+   MODERN PRODUCT DETAILS PAGE
+   =================================== */
+
+.product-details {
+    margin-top: 100px !important;
+    padding: var(--space-8) var(--space-4);
+    min-height: 70vh;
+}
+
+.product-details-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--surface);
+    padding: var(--space-8);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+}
+
+.product-details-info h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-6);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.product-details-info h6 {
+    margin-bottom: var(--space-4) !important;
+    color: var(--text-secondary);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+.product-details-info h6 strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Product Image */
+.product-details img {
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    transition: all var(--transition-base);
+    border: 1px solid var(--border);
+}
+
+.product-details img:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-2xl);
+}
+
+/* Product Buttons */
+.product-details-info button {
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: var(--text-base);
+    transition: all var(--transition-base);
+    border: none;
+    margin-top: var(--space-3);
+}
+
+.product-details-info .btn-secondary {
+    background: var(--gradient-secondary);
+    color: white;
+}
+
+.product-details-info .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+}
+
+/* ===================================
+   SIMILAR PRODUCTS SECTION
+   =================================== */
+
+.similar-products {
+    margin-top: var(--space-12);
+}
+
+.similar-products h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-6);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.similar-products .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-md);
+    width: 18rem;
+    position: relative;
+}
+
+.similar-products .card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-2xl);
+    border-color: var(--primary-light);
+}
+
+.similar-products .card-img-top {
+    height: 300px !important;
+    object-fit: cover;
+    transition: all var(--transition-slow);
+}
+
+.similar-products .card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Gradient Overlay */
+.similar-products .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(180deg, transparent 0%, rgba(99, 102, 241, 0.1) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.similar-products .card:hover::before {
+    opacity: 1;
+}
+
+.similar-products .card-body {
+    padding: var(--space-5);
+    position: relative;
+    z-index: 2;
+}
+
+.similar-products .card-title {
+    font-weight: 600;
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.similar-products .card-text {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3);
+}
+
+.similar-products .card-price {
+    color: var(--success);
+    font-weight: 700;
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-4);
+}
+
+.similar-products button {
+    border-radius: var(--radius-lg);
+    width: 100%;
+    border: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    padding: var(--space-3);
+    transition: all var(--transition-base);
+}
+
+.similar-products .btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.similar-products .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.similar-products .btn-secondary {
+    background: var(--gradient-secondary);
+    color: white;
+    margin-top: var(--space-2);
+}
+
+.similar-products .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 768px) {
+    .product-details {
+        margin-top: 80px !important;
+    }
+
+    .product-details-info {
+        padding: var(--space-6);
+    }
+
+    .product-details-info h1 {
+        font-size: var(--text-3xl);
+        text-align: center;
+    }
+
+    .similar-products .card {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto var(--space-4);
+    }
+}

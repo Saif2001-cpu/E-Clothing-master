@@ -1,0 +1,242 @@
+/* ===================================
+   MODERN CART PAGE
+   =================================== */
+
+.cart-page {
+    margin-top: 100px;
+    padding: var(--space-8) var(--space-4);
+    min-height: 70vh;
+}
+
+.cart-page h1 {
+    padding: var(--space-6) !important;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-4xl);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-6);
+}
+
+.cart-page h1 p {
+    font-size: var(--text-lg);
+    margin-top: var(--space-3);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    background: none;
+    -webkit-text-fill-color: var(--text-secondary);
+}
+
+/* Modern Cart Item Cards */
+.cart-page .card {
+    padding: var(--space-4) !important;
+    height: auto !important;
+    min-height: 150px;
+    margin-bottom: var(--space-4) !important;
+    border-radius: var(--radius-xl) !important;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    background: var(--surface);
+}
+
+.cart-page .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.cart-page .card img {
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+}
+
+.cart-page .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cart-page .card-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+}
+
+.cart-page .card-text {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3);
+}
+
+.cart-page .cart-remove-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-page .cart-remove-btn button {
+    background: var(--gradient-secondary);
+    color: white;
+    border: none;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+.cart-page .cart-remove-btn button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+}
+
+/* Modern Cart Summary */
+.cart-page .cart-summary {
+    background: var(--surface);
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 100px;
+}
+
+.cart-page .cart-summary h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: var(--space-6);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cart-page .cart-summary h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+}
+
+.cart-page .cart-summary hr {
+    border-color: var(--border);
+    margin: var(--space-4) 0;
+}
+
+/* ===================================
+   MODERN PAYMENT METHOD SELECTOR
+   =================================== */
+
+.payment-method-selector {
+    margin-bottom: var(--space-6);
+}
+
+.payment-method-selector h4 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.payment-options {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.payment-option-btn {
+    flex: 1;
+    padding: var(--space-4);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-base);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-weight: 600;
+    color: var(--text-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.payment-option-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+    transition: left var(--transition-slow);
+}
+
+.payment-option-btn:hover {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+    transform: translateY(-2px);
+}
+
+.payment-option-btn:hover::before {
+    left: 100%;
+}
+
+.payment-option-btn.active {
+    border-color: var(--primary);
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.payment-option-btn.active:hover {
+    background: var(--gradient-primary);
+    border-color: var(--primary-dark);
+}
+
+/* Checkout Buttons */
+.cart-page .checkout-btn {
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--gradient-accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    transition: all var(--transition-base);
+    margin-top: var(--space-4);
+}
+
+.cart-page .checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.4);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 768px) {
+    .cart-page {
+        margin-top: 80px;
+    }
+
+    .cart-page h1 {
+        font-size: var(--text-3xl);
+        text-align: center;
+    }
+
+    .payment-options {
+        flex-direction: column;
+    }
+
+    .payment-option-btn {
+        width: 100%;
+    }
+
+    .cart-page .cart-summary {
+        position: static;
+        margin-top: var(--space-6);
+    }
+}
